@@ -1,8 +1,8 @@
 {
   "name": "founden-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "mcpName": "io.github.O-mega-Enterprise/founden-mcp",
-  "description": "Founden MCP server. Build and iterate on a real software company through any AI agent, no browser required.",
+  "description": "Founden MCP server. Sketch companies with live domain checks (zero API key) and build autonomous software companies through any MCP agent.",
   "license": "MIT",
   "type": "module",
   "bin": {

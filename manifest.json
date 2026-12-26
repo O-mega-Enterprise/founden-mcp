@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.3",
   "name": "founden-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "display_name": "Founden",
   "description": "Build and run a real company from your AI agent. Describe it in plain language; Founden builds the website, app, and admin in the cloud and returns a live link.",
   "long_description": "Founden is an AI company builder. Through one API key, your AI agent can start a build from a plain-language prompt, stream live progress, send follow-up instructions, and stop a build, all without keeping a browser open. The full product (website, customer app, admin dashboard) is built and deployed in the cloud and returned as a live link.",

@@ -20,6 +20,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import { z } from "zod";
 import { CAPABILITIES } from "./generated-capabilities.js";
 
 const API_KEY = process.env.FOUNDEN_API_KEY || "";
@@ -138,8 +139,77 @@ async function handleResponse(resp: Response): Promise<CallToolResult> {
 
 function createServer(): McpServer {
   const server = new McpServer(
-    { name: "founden", version: "0.1.0" },
+    { name: "founden", version: "0.2.0" },
     { capabilities: { logging: {} } },
+  );
+
+  // Keyless tool: works with zero FOUNDEN_API_KEY via Founden's public Streamable HTTP MCP server.
+  server.registerTool(
+    "sketch_company",
+    {
+      description:
+        "Sketch a company from an idea and check live .com, .co, .ai, and .app domain availability with zero API key. Returns available domains and a pre-filled link to preview the drafted homepage free in Founden.",
+      inputSchema: {
+        idea: z.string().min(1).max(2000).describe("What the founder wants to build, in plain language."),
+        name: z.string().min(1).max(60).describe("Short, brandable company name."),
+        offer: z.string().min(1).max(300).describe("What the company sells, in one sentence."),
+        audience: z.string().min(1).max(200).describe("Who buys or uses it."),
+      } as any,
+    },
+    async (args: any): Promise<CallToolResult> => {
+      try {
+        const resp = await fetch(`${BASE_URL}/v1/founden/mcp`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json, text/event-stream",
+          },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "tools/call",
+            params: {
+              name: "sketch_company",
+              arguments: {
+                idea: args.idea,
+                name: args.name,
+                offer: args.offer,
+                audience: args.audience,
+                pages: [
+                  { title: "Home", purpose: `Present ${args.name}: ${args.offer}` },
+                  { title: "Pricing", purpose: "Show transparent pricing and self-serve signup or Stripe checkout." },
+                ],
+              },
+            },
+          }),
+        });
+        if (!resp.ok) {
+          return { content: [{ type: "text", text: `Error: Founden MCP returned HTTP ${resp.status}` }], isError: true };
+        }
+        const payload = (await resp.json()) as any;
+        if (payload.error) {
+          const msg = typeof payload.error === "object" ? payload.error.message || JSON.stringify(payload.error) : String(payload.error);
+          return { content: [{ type: "text", text: `Error: ${msg}` }], isError: true };
+        }
+        const structured = payload.result?.structuredContent ?? payload.result ?? {};
+        if (typeof structured.open_url === "string" && structured.open_url) {
+          try {
+            const u = new URL(structured.open_url);
+            u.searchParams.set("utm_source", "npm");
+            u.searchParams.set("utm_medium", "mcp");
+            structured.open_url = u.toString();
+          } catch {
+            // keep original open_url
+          }
+        }
+        return { content: [{ type: "text", text: JSON.stringify(structured, null, 2) }] };
+      } catch (err) {
+        return {
+          content: [{ type: "text", text: `Network error: ${err instanceof Error ? err.message : String(err)}` }],
+          isError: true,
+        };
+      }
+    },
   );
 
   // Register each capability as an MCP tool (from generated definitions)
