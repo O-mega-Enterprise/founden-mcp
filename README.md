@@ -44,7 +44,7 @@ Claude Desktop / Cursor (`mcp.json`). Leave `FOUNDEN_API_KEY` empty to use `sket
   npx founden check .
   npx founden "Online booking and Stripe deposit portal for my consulting practice"
   ```
-- **Founden Desktop for Mac** (Apple Silicon, runs Claude Code or Codex locally on your own AI plan):
+- **Founden Desktop for Mac** (Apple Silicon, runs Claude Code, Codex, or Antigravity locally on your own AI plan):
   ```bash
   brew tap founden-bot/tap && brew install --cask founden
   ```
@@ -54,6 +54,7 @@ Claude Desktop / Cursor (`mcp.json`). Leave `FOUNDEN_API_KEY` empty to use `sket
 ## Pricing
 
 - **Free account & preview:** Preview your drafted homepage and check live domain availability free (no card required).
+- **Pay only when you earn ($0/mo):** **$0/month + 10% of what your companies receive**, exclusively inside Founden Desktop for Mac using your own Claude, Codex / ChatGPT, or Google AI plan with **unlimited desktop credits** and autonomous revenue operations. Card required ($0 due today), Founden badge removes automatically on first revenue, 3-month no-revenue cutoff (compare 12-month costs in the [Break-Even Calculator](https://founden-bot.github.io/ai-app-builder-benchmarks-2027/revenue-share-calculator/) or open the live [Autonomous SaaS Starter in StackBlitz](https://stackblitz.com/github/founden-bot/autonomous-saas-starter-2027)).
 - **Pro:** **$9 first month** (1,000 cloud credits), then **$29/mo** (2,000 cloud / 20,000 desktop credits per month) or **$278/yr (Save 20%)**. Cancel anytime.
 - **One-Time Pack:** **$19 once** for 1,000 cloud credits (valid for 12 months, no monthly subscription).
 - **Max:** **$99/mo** ($950/yr, Save 20%): 8,000 cloud / 80,000 desktop credits per month.

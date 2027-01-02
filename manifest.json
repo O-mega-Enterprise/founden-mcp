@@ -7,7 +7,7 @@
   "long_description": "Founden is an AI company builder. Through one API key, your AI agent can start a build from a plain-language prompt, stream live progress, send follow-up instructions, and stop a build, all without keeping a browser open. The full product (website, customer app, admin dashboard) is built and deployed in the cloud and returned as a live link.",
   "author": {
     "name": "O-mega Enterprise",
-    "email": "yuma@o-mega.ai",
+    "email": "support@founden.ai",
     "url": "https://founden.ai"
   },
   "server": {
